@@ -167,7 +167,7 @@ write (*,1310)
 '                            S6A LR: 0.57, 0.58  S6A HR: 1.89, 2.02' / &
 '                            S6B LR: 0.65, 0.66  S6B HR: 1.92, 2.07)' / &
 '  --ssb                     Update SSB (with --wind)' / &
-'  --iono                    Correct ionospheric corrections also for range biases (LR only)' / &
+'  --iono                    Correct ionospheric corrections also for range biases' / &
 '  --all                     Same as --rain --wind --ssb --iono' / &
 '  --bias-range=KU,NR,C      Add additional bias to range (Ku conv, Ku NR, C, in m)' / &
 '  --bias-swh=KU,NR,C        Add additional bias to SWH (Ku conv, Ku NR, C, in m)' / &
@@ -213,7 +213,7 @@ drange = bias_range
 dsig0 = bias_sig0
 dswh = bias_swh
 drain = 0d0
-diono = f * (drange(3) - drange)
+diono = drange(3) - drange
 
 ! Determine if LR/HR, OPE/VAL, CHD and CONF versions
 
