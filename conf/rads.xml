@@ -4086,7 +4086,7 @@ Global RADS configuration file
 	<dimensions>0</dimensions>
 	<parameters>0</parameters>
 	<parameters sat="3a">            -14.8 0  0  0 0</parameters>
-	<parameters sat="3b 3c">            -15.8 0  0  0 0</parameters>
+	<parameters sat="3b 3c">         -15.8 0  0  0 0</parameters>
 	<parameters sat="6a 6b">         -20.0 0  0  0 0</parameters>
 	<parameters sat="6a.hr* 6b.hr*"> -33.0 0  0  0 0</parameters>
 	<parameters sat="c2">            -29   0  0  0 0</parameters>
@@ -4098,7 +4098,7 @@ Global RADS configuration file
 	<parameters sat="j2">             10.8 0  0  0 0</parameters>
 	<parameters sat="j3">            -20.5 0  0  0 0</parameters> <!-- GDR-F -->
 	<parameters sat="j3">            -18.7 0  0  0 0</parameters> <!-- GDR-G -->
-	<parameters sat="n1">        460.3 0  0  0 0</parameters>
+	<parameters sat="n1">            460.3 0  0  0 0</parameters>
 	<parameters sat="pn">             -3.1 0  0  0 0</parameters>
 	<parameters sat="sa">            -87   0  0  0 0</parameters>
 	<parameters sat="tx">             44.2 0  0  0 0</parameters> <!-- Side A -->
