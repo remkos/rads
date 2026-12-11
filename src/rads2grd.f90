@@ -26,9 +26,10 @@ use rads_time
 
 character(len=rads_cmdl) :: grid_name=''
 character(len=rads_strl) :: format_string=''
-integer(fourbyteint) :: minnr=2, n(2), i, j, k(2), l, cycle, pass, ios, nvar, nsat, nstep=1
-real(eightbytereal) :: lo(2), hi(2), res(2), x, y, limits(3,2), dt = 0d0
-logical :: c(2) = .false., force = .false.
+integer(fourbyteint) :: minnr=2, n(2), i, j, k(2), l, cycle, pass, ios, nvar, nsat, nstep=1, sumnr = 0
+real(eightbytereal) :: lo(2), hi(2), res(2), x, y, limits(3,2), dt = 0d0, a, b, uxx, uxy, uyy, r, f, &
+	sumx = 0d0, sumy = 0d0, sumxx = 0d0, sumxy = 0d0, sumyy = 0d0
+logical :: c(2) = .false., force = .false., trend = .false.
 type :: stat
 	integer(fourbyteint) :: nr
 	real(eightbytereal) :: mean, sum2
@@ -41,7 +42,7 @@ type(rads_pass) :: P(2)
 
 ! Initialize RADS or issue help
 call synopsis
-call rads_set_options ('x:y:c::o:f x: y: res: min: output: grd: line-format: diff force dt:')
+call rads_set_options ('x:y:c::o:ft x: y: res: min: output: grd: line-format: trend diff force dt:')
 call rads_init (S)
 if (any(S%error /= rads_noerr)) call rads_exit ('Fatal error')
 
@@ -90,6 +91,8 @@ do i = 1,rads_nopt
 		if (ios /= 0) call rads_opt_error (rads_opt(i)%opt, rads_opt(i)%arg)
 	case ('o', 'output', 'grd')
 		grid_name = rads_opt(i)%arg
+	case ('t', 'trend')
+		trend = .true.
 	case ('line-format')
 		format_string = rads_opt(i)%arg
 	case ('diff')
@@ -151,6 +154,7 @@ do j = 1,nsat,nstep
 				do l = 3,S(j)%nsel
 					call update_stat (box(k(1),k(2),l-2), data(i,l))
 				enddo
+				if (trend) call update_trend (data(i,1),data(i,2))
 			enddo
 			call rads_close_pass (S(j), P(1))
 			deallocate (data)
@@ -183,6 +187,26 @@ if (rads_verbose >= 1) call rads_stat (S)
 deallocate (box)
 call rads_end (S)
 
+! Compute trends
+
+if (trend) then
+	uxx=sumnr*sumxx-sumx*sumx
+	uxy=sumnr*sumxy-sumx*sumy
+	uyy=sumnr*sumyy-sumy*sumy
+	b=uxy/uxx
+	a=(sumy-b*sumx)/sumnr
+	r=uxy/sqrt(uxx*uyy)
+	f=sqrt((sumyy-a*sumy-b*sumxy)/sumnr)
+	write (*,600) sumnr,a,b,r,f
+endif
+
+600 format ( &
+'nr of points =',i10/ &
+'offset       =',f10.6/ &
+'trend        =',f10.6/ &
+'correlation  =',f10.6/ &
+'rms-of-fit   =',f10.6)
+
 contains
 
 !***********************************************************************
@@ -203,6 +227,7 @@ write (*,1300)
 '  --line-format FORMAT      Format to be used for ASCII output (default is determined by variables)'/ &
 '  -c                        Boundaries are cell oriented'/ &
 '  -c[x|y]                   Only [x|y]-boundaries are cell oriented'/ &
+'  -t, --trend               Compute trend of y as function of x'/ &
 'For collinear missions only:' / &
 ' --diff                     Do difference between odd and even -S arguments'/ &
 '  -f, --force               Force comparison, even when missions are not considered collinear'/ &
@@ -223,6 +248,19 @@ r = q / s%nr
 s%mean = s%mean + r
 s%sum2 = s%sum2 + r * q * (s%nr - 1)
 end subroutine update_stat
+
+!***********************************************************************
+! Update trend statistics
+
+subroutine update_trend (x, y)
+real(eightbytereal), intent(in) :: x, y
+sumx = sumx + x
+sumxx = sumxx + x*x
+sumy  = sumy  + y
+sumxy = sumxy + x*y
+sumyy = sumyy + y*y
+sumnr = sumnr + 1
+end subroutine update_trend
 
 !***********************************************************************
 ! Write out the header
