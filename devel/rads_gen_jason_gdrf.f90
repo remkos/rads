@@ -131,7 +131,7 @@ real(eightbytereal) :: equator_time
 ! Data variables
 
 integer(twobyteint), allocatable :: flags_mle3(:), flags_adaptive(:), flags_save(:)
-character(len=16) :: mss_sol1, mss_sol2, tide_sol1, tide_sol2, alt
+character(len=16) :: mss_sol1, mss_sol2, tide_sol1, tide_sol2, alt, mdt
 character(len=1) :: baseline = 'F'
 integer :: latency = rads_nrt
 
@@ -294,6 +294,7 @@ do
 		alt = 'alt_gdrf'
 		mss_sol1 = 'cnescls15'
 		mss_sol2 = 'dtu18'
+		mdt = 'mdt_cnescls18'
 		tide_sol1 = 'got410'
 		tide_sol2 = 'fes14'
 		has_mle3 = .true.
@@ -301,6 +302,7 @@ do
 		alt = 'alt_poeg'
 		mss_sol1 = 'hybrid23'
 		mss_sol2 = 'dtu21'
+		mdt = 'mdt_hybrid22'
 		tide_sol1 = 'got410'
 		tide_sol2 = 'fes22'
 		has_mle3 = .false.
@@ -522,7 +524,7 @@ do
 	call cpy_var (ncid1, 'solid_earth_tide', 'tide_solid')
 	call cpy_var (ncid1, 'pole_tide', 'tide_pole')
 
-! Geoid and MSS
+! Geoid, MSS and MDT
 
 	call get_var (ncid1, 'geoid', a)
 	call new_var ('geoid_egm2008', a + dh)
@@ -537,6 +539,7 @@ do
 		call get_var (ncid1, 'mean_sea_surface_sol2', a)
 		call new_var ('mss_' // mss_sol2, a + dh)
 	endif
+	call cpy_var (ncid1, 'mean_dynamic_topography', mdt)
 
 ! Surface type and coastal proximity
 

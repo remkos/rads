@@ -113,7 +113,7 @@ real(eightbytereal) :: first_measurement_time, last_measurement_time, equator_ti
 ! Data variables
 
 integer(twobyteint), allocatable :: flags_mle3(:), flags_nr(:), flags_save(:)
-character(len=rads_varl) :: mss_sol1, mss_sol2, tide_sol1, tide_sol2, alt, mdt
+character(len=16) :: mss_sol1, mss_sol2, tide_sol1, tide_sol2, alt, mdt
 character(len=3) :: baseline
 character(len=8) :: chd_ver, cha_ver, cnf_ver
 integer :: latency = rads_nrt, nsat
