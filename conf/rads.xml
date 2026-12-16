@@ -1881,6 +1881,16 @@ Global RADS configuration file
 	<format>f7.4</format>
 	<compress>int2 1e-4</compress>
 </var>
+<var name="mdt_hybrid22">
+	<long_name>Hybrid CNES-CLS 2022/CMEMS 2020 mean dynamic topography</long_name>
+	<source>CNES-CLS 2022/CMEMS 2020</source>
+	<parameters>MDT_HYBRID-CNES-CLS22-CMEMS2020/mdt_hybrid_cnes_cls22_cmems2020.nc</parameters>
+	<units>m</units>
+	<data>mdt_hybrid22</data>
+	<format>f7.4</format>
+	<compress>int2 1e-4</compress>
+</var>
+<alias name="mdt">mdt_hybrid22</alias>
 
 <var name="latency">
 	<long_name>source product latency flag</long_name>

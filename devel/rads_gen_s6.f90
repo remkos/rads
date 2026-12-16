@@ -113,7 +113,7 @@ real(eightbytereal) :: first_measurement_time, last_measurement_time, equator_ti
 ! Data variables
 
 integer(twobyteint), allocatable :: flags_mle3(:), flags_nr(:), flags_save(:)
-character(len=16) :: mss_sol1, mss_sol2, tide_sol1, tide_sol2, alt
+character(len=rads_varl) :: mss_sol1, mss_sol2, tide_sol1, tide_sol2, alt, mdt
 character(len=3) :: baseline
 character(len=8) :: chd_ver, cha_ver, cnf_ver
 integer :: latency = rads_nrt, nsat
@@ -297,12 +297,14 @@ do
 		alt = 'alt_gdrf'
 		mss_sol1 = 'cnescls15'
 		mss_sol2 = 'dtu18'
+		mdt = 'mdt_cnescls18'
 		tide_sol1 = 'got410'
 		tide_sol2 = 'fes14'
 	else
 		alt = 'alt_poeg'
 		mss_sol1 = 'hybrid23'
 		mss_sol2 = 'dtu21'
+		mdt = 'mdt_hybrid22'
 		tide_sol1 = 'got410'
 		tide_sol2 = 'fes22'
 	endif
@@ -578,11 +580,12 @@ do
 	call cpy_var (ncid1, 'solid_earth_tide', 'tide_solid')
 	call cpy_var (ncid1, 'pole_tide', 'tide_pole')
 
-! Geoid and MSS
+! Geoid, MSS and MDT
 
 	call cpy_var (ncid1, 'geoid delta_ellipsoid_tp_wgs84 SUB', 'geoid_egm2008')
 	call cpy_var (ncid1, 'mean_sea_surface_sol1 delta_ellipsoid_tp_wgs84 SUB', 'mss_' // mss_sol1)
 	call cpy_var (ncid1, 'mean_sea_surface_sol2 delta_ellipsoid_tp_wgs84 SUB', 'mss_' // mss_sol2)
+	call cpy_var (ncid1, 'mean_dynamic_topography', mdt)
 
 ! Surface type and coastal proximity
 
