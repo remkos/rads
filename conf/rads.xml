@@ -589,7 +589,7 @@ Global RADS configuration file
 	<compress sat="sw">int4 1e-4 800e3</compress>
 	<comment>Altitude of satellite above the TOPEX reference ellipsoid</comment>
 </var>
-<alias name="alt" field="4">alt_poeg alt_gdrf</alias>
+<alias name="alt" field="4" sat="3a 3b 3c 6a 6b j3 sw">alt_poeg alt_gdrf</alias>
 <alias name="alt" field="4" sat="2a">alt_gdrd</alias>
 <alias name="alt" field="4" sat="j2 sa tx pn">alt_gdrf</alias>
 <alias name="alt" field="4" sat="c2">alt_gdrf alt_gdre</alias>

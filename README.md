@@ -29,7 +29,7 @@ Please submit your bug reports or feature requests, and track existing ones, on 
 Following is a history of releases on [GitHub](https://github.com/remkos/rads/releases), newest to oldest.
 This does not include explanations of changes to the code that generates the data base.
 
-### v4.8.2 (11 Dec 2026)
+### v4.8.2 (21 Dec 2026)
 Version integrates the EnviSat FDR4ALT and Sentinel-3C products
 * `rads.xml`
   * Added support for Sentinel-3C (3c)
